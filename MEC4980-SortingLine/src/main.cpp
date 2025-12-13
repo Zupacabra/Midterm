@@ -87,16 +87,19 @@ void triggerEjector(String color) {
 void checkers(){
   if (!P1.readDiscrete(modInput, lbWhite)){
     P1.writeDiscrete(true, modOutput, signalWhite);
+    Serial.println("White detected");
   }else{
     P1.writeDiscrete(false, modOutput, signalWhite);
   }
   if (!P1.readDiscrete(modInput, lbRed)){
+    Serial.println("Red detected");
     P1.writeDiscrete(true, modOutput, signalRed);
   }else{
     P1.writeDiscrete(false, modOutput, signalRed);
   }
   if (!P1.readDiscrete(modInput, lbBlue)){
     P1.writeDiscrete(true, modOutput, signalBlue);
+    Serial.println("Blue detected");
   }else{
     P1.writeDiscrete(false, modOutput, signalBlue);
   }
@@ -120,15 +123,15 @@ void loop() {
         currentState = CountedMove;
         if (colorValue < 2500) {
           // White
-          moveSteps = 4;
+          moveSteps = 3;
           eject = "White";
         } else if (colorValue < 5000) {
           // Red
-          moveSteps = 9;
+          moveSteps = 7;
           eject = "Red";
         } else {
           // Blue
-          moveSteps = 15;
+          moveSteps = 13;
           eject = "Blue";
         }
         P1.writeDiscrete(true, modOutput, compressor);
@@ -141,7 +144,7 @@ void loop() {
         moveSteps--;
       }
       prevKeyState = currentKeyState;
-      if (moveSteps <= 1) {
+      if (moveSteps < 1) {
         currentState = Eject;
         toggleConveyor(false);
       }
@@ -156,6 +159,5 @@ void loop() {
       break;
   }
   checkers();
-
   delay(50);
 }

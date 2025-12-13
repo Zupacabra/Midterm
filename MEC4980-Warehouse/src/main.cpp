@@ -37,9 +37,9 @@ bool trays[3][3] = {
 };
 int xSpace = 150; //distance between trays in x direction
 int ySpace = 110;  //distance between trays in y direction
-int xOffset = 198-6; //offset to first tray in x direction
+int xOffset = 198-5; //offset to first tray in x direction
 int yOffset = 24; //offset to first tray in y direction
-int dropX = 11-6;
+int dropX = 11-7;
 int dropY = 210;
 int horizPos = 0;
 int vertPos = 0;
@@ -61,18 +61,6 @@ void setup() {
   horizMotor.Home();
   vertMotor.Home();
 
-  //while(!horizMotor.moveTo(dropX)){}
-  //while(!vertMotor.moveTo(dropY)){}
-  
-  // trays[0][0] = false;
-  // trays[0][1] = false;
-  // trays[0][2] = false;
-  // trays[1][0] = false;
-  // trays[1][1] = false;
-  // trays[1][2] = false;
-  // trays[2][0] = false; 
-  // trays[2][1] = false;
-
 }
 
 void pickNextBox() {
@@ -86,26 +74,13 @@ void pickNextBox() {
     }
   }
   found:
-    // Serial.print("Box Indices [r,c]: ");
-    // Serial.print(vertBoxIdx);
-    // Serial.print(", ");
-    // Serial.println(horizBoxIdx);
-
     vertPos  = vertBoxIdx * ySpace + yOffset;        // top→bottom increases y
     horizPos = (2 - horizBoxIdx) * xSpace + xOffset; // right→left increases x
-    // Serial.print("Moving to Position [y,x]: ");
-    // Serial.print(vertPos);
-    // Serial.print(", ");
-    // Serial.println(horizPos);
 }
 
 bool grabNextBox(){
   bool xMoved = horizMotor.moveTo(horizPos);
   bool yMoved = vertMotor.moveTo(vertPos);
-  // Serial.print("At Position [y,x]: ");
-  // Serial.print(vertMotor.GetPulseCount());
-  // Serial.print(", ");
-  // Serial.println(horizMotor.GetPulseCount());
 
   if (xMoved && yMoved){
     armMotor.goOut();

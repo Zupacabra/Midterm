@@ -34,14 +34,6 @@ int Valve_feeder = 14;
 
 MotorEncoder doorMotor(modInput, modOutput, OFmotor_in, OFmotor_out, RefSwOF_in, RefSwOF_out);
 
-void setup() {
-  while (!P1.init()) {delay(25);} // Wait for setup to complete
-  delay(1000);
-  Serial.begin(9600);
-  delay(1000);
-  P1.writeDiscrete(true, modOutput, Compressor); // Turn on Compressor
-  doorMotor.Home();
-}
 
 void moveVacMotor_OF(){
   while (!P1.readDiscrete(modInput, RefSwVAC_OFPos)) { 
@@ -86,6 +78,16 @@ void moveTTmotor_belt(){
   }
   P1.writeDiscrete(false, modOutput, TTmotor_CW);
   P1.writeDiscrete(false, modOutput, TTmotor_CCW);
+}
+
+void setup() {
+  while (!P1.init()) {delay(25);} // Wait for setup to complete
+  delay(1000);
+  Serial.begin(9600);
+  delay(1000);
+  P1.writeDiscrete(true, modOutput, Compressor); // Turn on Compressor
+  doorMotor.Home();
+  moveVacMotor_TT();
 }
 
 void loop() {
